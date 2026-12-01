@@ -34,7 +34,7 @@ Any `common` boolean key can gate recipes, ore generation, `biome_modifier`s, en
 
 Whenever `config:` is declared:
 - **NeoForge** registers `IConfigScreenFactory` (`ConfigurationScreen::new`) on a client-dist `@Mod` class alongside `<mod_id>.configuration.*` keys in `en_us.json`, making the Mods → Config button work automatically.
-- **Fabric** generates a zero-dependency vanilla `ModConfigScreen` (`extends Screen` with boolean toggles, clamped `-`/`+` number steppers, string `EditBox` inputs, and automatic `ModConfig.save()`) opened in-game via the `/<mod_id>_config` client command.
+- **Fabric** generates a zero-dependency vanilla `ModConfigScreen` (`extends Screen` with boolean toggles, clamped `-`/`+` number steppers, string `EditBox` inputs, and automatic `ModConfig.save()`) opened in-game via the `/<mod_id>_config` client command. Adding `modmenu = true` under `[plugins]` in `kiln.toml` also registers a Mod Menu config screen entrypoint automatically.
 
 ## Custom GameRules (`gamerule`) & Brigadier Commands (`command`)
 

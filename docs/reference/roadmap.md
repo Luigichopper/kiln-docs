@@ -16,6 +16,7 @@ Where Kiln stands today and what is planned next.
 
 - **Automated Prebuilt GitHub Releases:** Tagging `v*` triggers `.github/workflows/release.yml` to attach prebuilt `kiln` + `kiln-lsp` binaries for Windows (`x86_64`), Linux (`x86_64`), and macOS (`arm64` / `x86_64`), plus the `.vsix` extension bundle.
 - **VS Code Marketplace & Open VSX Publishing:** Publish the `.kiln` extension so users can install syntax highlighting and `kiln-lsp` from the Extensions view in one click.
+- **Plugin Architecture (Stage 1 Done → Stage 2/3 Planned):** Stage 1 extracted `jei`, `emi`, and Fabric `modmenu` behind `KilnPlugin` and `[plugins]` in `kiln.toml` (`kiln plugins`). Stage 2 adds out-of-process / WASM custom plugins piped JSON `ModIr` (`protoc`-style); Stage 3 introduces a GitHub-backed plugin installer once `ir_schema` stabilizes.
 - **Live WASM Browser Playground:** Compile `kiln-syntax`, `kiln-ir`, and `kiln-emit` (all pure Rust with no C system dependencies) to `wasm32-unknown-unknown` and embed an interactive editor inside VitePress for live `.kiln` diagnostics and instant Java preview (replacing the static [Output Explorer](/explorer) snapshots).
 
 ---

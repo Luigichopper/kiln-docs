@@ -17,6 +17,7 @@ All subcommands belong to the `kiln` binary (`crates/kiln-cli`).
 | `kiln test` | Compile targets and/or run headless dedicated-server smoke tests |
 | `kiln watch` | Poll `kiln.toml`, `src/`, and `assets/` and rebuild on changes |
 | `kiln targets` | List resolved target profiles and feature flags from `kiln.toml` |
+| `kiln plugins` | List built-in integrations (`jei`, `emi`, `modmenu`) and configured status |
 | `kiln dump-ast` | Parse a single `.kiln` file and print its AST |
 | `kiln dump-ir` | Lower a project to version-agnostic IR JSON for a target |
 
