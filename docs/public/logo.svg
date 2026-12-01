@@ -1,18 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Kiln Icon">
   <defs>
-    <linearGradient id="kilnArch" x1="20" y1="16" x2="108" y2="112" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#f97316"/>
-      <stop offset="55%" stop-color="#e11d48"/>
-      <stop offset="100%" stop-color="#9f1239"/>
+    <linearGradient id="kiln-heat-icon" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D9381E" />
+      <stop offset="55%" stop-color="#F26419" />
+      <stop offset="100%" stop-color="#F6AE2D" />
     </linearGradient>
-    <linearGradient id="rubyGlow" x1="64" y1="42" x2="64" y2="104" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#fde047"/>
-      <stop offset="45%" stop-color="#fb7185"/>
-      <stop offset="100%" stop-color="#be123c"/>
+    <linearGradient id="kiln-arch-icon" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#27272A" />
+      <stop offset="100%" stop-color="#18181B" />
     </linearGradient>
   </defs>
-  <rect x="10" y="10" width="108" height="108" rx="24" fill="#1c1114" stroke="url(#kilnArch)" stroke-width="5"/>
-  <path d="M32 104V58C32 39.222 46.327 24 64 24C81.673 24 96 39.222 96 58V104H80V60C80 49.507 72.837 41 64 41C55.163 41 48 49.507 48 60V104H32Z" fill="url(#kilnArch)"/>
-  <polygon points="64,48 80,68 64,98 48,68" fill="url(#rubyGlow)"/>
-  <polygon points="64,48 80,68 64,74" fill="#ffffff" fill-opacity="0.22"/>
+
+  <g transform="translate(4, 4)">
+    <path d="M 36 0 C 16.12 0 0 16.12 0 36 L 0 68 C 0 70.21 1.79 72 4 72 L 68 72 C 70.21 72 72 70.21 72 68 L 72 36 C 72 16.12 55.88 0 36 0 Z" fill="url(#kiln-arch-icon)" stroke="#3F3F46" stroke-width="1.2" />
+    <path d="M 36 16 C 24.95 16 16 24.95 16 36 L 16 72 L 56 72 L 56 36 C 56 24.95 47.05 16 36 16 Z" fill="url(#kiln-heat-icon)" />
+    <rect x="25" y="34" width="22" height="4.5" rx="2.25" fill="#FFFFFF" />
+    <rect x="25" y="44" width="16" height="4.5" rx="2.25" fill="#FFFFFF" opacity="0.9" />
+    <rect x="25" y="54" width="22" height="4.5" rx="2.25" fill="#FFFFFF" opacity="0.8" />
+  </g>
 </svg>

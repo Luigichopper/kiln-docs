@@ -17,7 +17,23 @@ export default defineConfig({
   cleanUrls: true,
   lastUpdated: true,
 
-  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/kiln-docs/logo.svg' }]],
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/kiln-docs/logo.svg' }],
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:title', content: 'Kiln — Write Minecraft Mods Once.' }],
+    [
+      'meta',
+      {
+        property: 'og:description',
+        content:
+          'Clean, indentation-based .kiln declarations compiled to standalone Fabric & NeoForge projects across 1.21.1–1.21.5.',
+      },
+    ],
+    // Swap to 'https://docs.kilnmc.net/og-image.png' (and base: '/') when configuring docs.kilnmc.net
+    ['meta', { property: 'og:image', content: 'https://luigichopper.github.io/kiln-docs/og-image.png' }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+    ['meta', { name: 'twitter:image', content: 'https://luigichopper.github.io/kiln-docs/og-image.png' }],
+  ],
 
   markdown: {
     languages: [
@@ -29,12 +45,17 @@ export default defineConfig({
   },
 
   themeConfig: {
-    logo: '/logo.svg',
-    siteTitle: 'Kiln Docs',
+    logo: {
+      light: '/logo-light.svg',
+      dark: '/logo-dark.svg',
+      alt: 'Kiln Docs',
+    },
+    siteTitle: false,
 
     nav: [
       { text: 'Getting Started', link: '/getting-started/installation', activeMatch: '/getting-started/' },
       { text: 'Guides', link: '/guides/items-and-gear', activeMatch: '/guides/' },
+      { text: 'Output Explorer', link: '/explorer', activeMatch: '/explorer' },
       { text: 'Reference', link: '/reference/declarations', activeMatch: '/reference/' },
       { text: 'Showcase', link: 'https://github.com/Luigichopper/kiln/tree/main/examples/rubymod' },
     ],
@@ -47,6 +68,7 @@ export default defineConfig({
           { text: 'Installation & Editor Setup', link: '/getting-started/installation' },
           { text: 'Your First Mod', link: '/getting-started/first-mod' },
           { text: 'Architecture & Concepts', link: '/getting-started/concepts' },
+          { text: 'Output Explorer', link: '/explorer' },
         ],
       },
       {
@@ -69,8 +91,12 @@ export default defineConfig({
         collapsed: false,
         items: [
           { text: 'Declarations Index', link: '/reference/declarations' },
-          { text: 'CLI Commands', link: '/reference/cli' },
+          { text: 'Support Matrix', link: '/reference/support-matrix' },
           { text: '8-Target Matrix', link: '/reference/target-matrix' },
+          { text: 'CLI Commands', link: '/reference/cli' },
+          { text: 'Limitations & FAQ', link: '/reference/faq' },
+          { text: 'Roadmap', link: '/reference/roadmap' },
+          { text: 'Changelog', link: '/reference/changelog' },
         ],
       },
     ],

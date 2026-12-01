@@ -13,11 +13,11 @@ hero:
       text: Get Started
       link: /getting-started/installation
     - theme: alt
-      text: Read the Guides
-      link: /guides/items-and-gear
+      text: Output Explorer
+      link: /explorer
     - theme: alt
-      text: Declarations Reference
-      link: /reference/declarations
+      text: Support Matrix
+      link: /reference/support-matrix
     - theme: alt
       text: View on GitHub
       link: https://github.com/Luigichopper/kiln
@@ -43,11 +43,12 @@ features:
     details: Run kiln test to launch real dedicated Fabric & NeoForge servers headlessly and verify items, blocks, entities, commands, gamerules, and features in-world.
 ---
 
-## At a Glance
+## One Source, Target-Native Java
 
-Instead of maintaining parallel Fabric/NeoForge boilerplate across four incompatible `1.21.x` Minecraft codebases, declare what your mod does once in `.kiln`:
+Instead of maintaining parallel Fabric/NeoForge boilerplate across four incompatible `1.21.x` Minecraft codebases, declare your content once in `.kiln` and let Kiln emit idiomatic Java for every target:
 
-```kiln
+::: code-group
+```kiln [ruby_sword.kiln]
 item ruby_sword:
     name = "Ruby Sword"
     kind = sword
@@ -63,5 +64,68 @@ item ruby_sword:
         add_effect(weakness, duration = 4 seconds, level = 0)
         particle(flame, count = 6)
 ```
+```java [1.21.4 Fabric (ModItems.java)]
+public static final ResourceKey<Item> RUBY_SWORD_KEY = key("ruby_sword");
 
-Kiln lowers every declaration through target-aware feature flags — automatically emitting `SwordItem` vs `1.21.5` `Item.Properties.sword(...)` data components, `hurtEnemy(...)` `boolean` vs `void` signatures, `1.21.4+` client item JSONs, and both Fabric & NeoForge registry wiring.
+public static final Item RUBY_SWORD = new SwordItem(
+    ModToolTiers.RUBY_TIER, 3.0f, -2.4f,
+    new Item.Properties().setId(RUBY_SWORD_KEY)
+) {
+    @Override
+    public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
+        if (!target.level().isClientSide) {
+            if ((target.level().getRandom().nextDouble() < (0.25))) {
+                if (target != null) {
+                    target.igniteForSeconds((float) (3.0));
+                }
+                double kilnDx = attacker.getX() - target.getX();
+                double kilnDz = attacker.getZ() - target.getZ();
+                target.knockback((double) (0.6), kilnDx, kilnDz);
+            }
+            if (target instanceof LivingEntity kilnLiving) {
+                kilnLiving.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 0));
+            }
+            if (target.level() instanceof ServerLevel sl) {
+                sl.sendParticles(ParticleTypes.FLAME, target.getX(), target.getY() + 1.0, target.getZ(), 6, 0.4, 0.4, 0.4, 0.1);
+            }
+        }
+        return super.hurtEnemy(stack, target, attacker);
+    }
+};
+```
+```java [1.21.5 NeoForge (ModItems.java)]
+public static final DeferredItem<Item> RUBY_SWORD = ITEMS.registerItem(
+    "ruby_sword",
+    props -> new Item(props
+        .sword(ModToolTiers.RUBY_TIER, 3.0f, -2.4f)
+    ) {
+        @Override
+        public void hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
+            if (!target.level().isClientSide) {
+                if ((target.level().getRandom().nextDouble() < (0.25))) {
+                    if (target != null) {
+                        target.igniteForSeconds((float) (3.0));
+                    }
+                    double kilnDx = attacker.getX() - target.getX();
+                    double kilnDz = attacker.getZ() - target.getZ();
+                    target.knockback((double) (0.6), kilnDx, kilnDz);
+                }
+                if (target instanceof LivingEntity kilnLiving) {
+                    kilnLiving.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 0));
+                }
+                if (target.level() instanceof ServerLevel sl) {
+                    sl.sendParticles(ParticleTypes.FLAME, target.getX(), target.getY() + 1.0, target.getZ(), 6, 0.4, 0.4, 0.4, 0.1);
+                }
+            }
+            super.hurtEnemy(stack, target, attacker);
+        }
+    }
+);
+```
+:::
+
+Notice how Kiln adapts automatically across loaders and versions without any runtime bridge library:
+- `1.21.4 Fabric` emits `SwordItem`, explicit `setId(ResourceKey<Item>)`, and `public boolean hurtEnemy(...)`.
+- `1.21.5 NeoForge` emits `DeferredItem<Item>`, `props.sword(...)` data-component builders, and `public void hurtEnemy(...)`.
+
+Want to inspect more emitted Java? Try the [Interactive Output Explorer](/explorer), check the [8-Target Support Matrix](/reference/support-matrix), or read the [Limitations, Escape Hatches & FAQ](/reference/faq) and [Roadmap](/reference/roadmap).

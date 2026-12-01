@@ -24,4 +24,17 @@ npm run docs:preview
 2. In your GitHub repository, go to **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**.
 3. The included `.github/workflows/deploy.yml` workflow will build `docs/.vitepress/dist` and publish the site on every push to `main`.
 
-> **Custom domain note:** `docs/.vitepress/config.mts` sets `base: '/kiln-docs/'` for project Pages URLs (`https://<user>.github.io/kiln-docs/`). If you configure a custom domain or user/org root repository (`<user>.github.io`), change `base` to `'/'`.
+## Custom Domain (`docs.kilnmc.net`)
+
+To publish on `https://docs.kilnmc.net`:
+
+1. At your domain registrar, add a `CNAME` DNS record for `docs` pointing to `luigichopper.github.io`.
+2. Create `docs/public/CNAME` containing a single line:
+   ```text
+   docs.kilnmc.net
+   ```
+3. In `docs/.vitepress/config.mts`:
+   - Change `base: '/kiln-docs/'` to `base: '/'`.
+   - Change the favicon href to `'/logo.svg'` and `og:image` / `twitter:image` URLs to `'https://docs.kilnmc.net/og-image.png'`.
+4. Commit and push to `main`, then verify **Settings → Pages → Custom domain** shows `docs.kilnmc.net` and enable **Enforce HTTPS**.
+

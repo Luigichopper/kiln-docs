@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 6 258 84" role="img" aria-label="Kiln Docs Logo">
+  <defs>
+    <linearGradient id="kiln-heat-dark" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D9381E" />
+      <stop offset="55%" stop-color="#F26419" />
+      <stop offset="100%" stop-color="#F6AE2D" />
+    </linearGradient>
+    <linearGradient id="kiln-arch-dark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#27272A" />
+      <stop offset="100%" stop-color="#18181B" />
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(16, 12)">
+    <path d="M 36 0 C 16.12 0 0 16.12 0 36 L 0 68 C 0 70.21 1.79 72 4 72 L 68 72 C 70.21 72 72 70.21 72 68 L 72 36 C 72 16.12 55.88 0 36 0 Z" fill="url(#kiln-arch-dark)" stroke="#3F3F46" stroke-width="1.5" />
+    <path d="M 36 16 C 24.95 16 16 24.95 16 36 L 16 72 L 56 72 L 56 36 C 56 24.95 47.05 16 36 16 Z" fill="url(#kiln-heat-dark)" />
+    <rect x="25" y="34" width="22" height="4.5" rx="2.25" fill="#FFFFFF" />
+    <rect x="25" y="44" width="16" height="4.5" rx="2.25" fill="#FFFFFF" opacity="0.9" />
+    <rect x="25" y="54" width="22" height="4.5" rx="2.25" fill="#FFFFFF" opacity="0.8" />
+  </g>
+
+  <text x="104" y="61" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="-1.5" fill="#F4F4F5">kiln</text>
+
+  <g transform="translate(192, 32)">
+    <rect x="0" y="0" width="66" height="30" rx="7" fill="#331B14" stroke="#F26419" stroke-width="1.5" />
+    <text x="33" y="20" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" letter-spacing="1.2" fill="#F6AE2D">DOCS</text>
+  </g>
+</svg>
