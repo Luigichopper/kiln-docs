@@ -33,10 +33,6 @@ Architectury / multi-loader library frameworks are great when writing complex Ja
 
 Subcommand `string` parameters compile to Brigadier's `StringArgumentType.string()`, which accepts either a single unquoted word or a `"quoted multi-word string"`. Because `greedyString()` must always be the final argument in Brigadier and forbids chaining another parameter afterward, `string()` allows `(note: string, count: int)` in any parameter position.
 
-## Can I host these docs or mod assets on a custom domain?
-
-Yes — the docs site is plain static VitePress output ready for `docs.kilnmc.net` via GitHub Pages (see `README.md` in `kiln-docs`).
-
 ## How can I see what Java Kiln actually emits?
 
 - Run `kiln build <dir> --target <slug>` and inspect `build/targets/<slug>/src/main/java/`.
