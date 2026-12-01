@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="kilnArch" x1="20" y1="16" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="55%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#9f1239"/>
+    </linearGradient>
+    <linearGradient id="rubyGlow" x1="64" y1="42" x2="64" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="45%" stop-color="#fb7185"/>
+      <stop offset="100%" stop-color="#be123c"/>
+    </linearGradient>
+  </defs>
+  <rect x="10" y="10" width="108" height="108" rx="24" fill="#1c1114" stroke="url(#kilnArch)" stroke-width="5"/>
+  <path d="M32 104V58C32 39.222 46.327 24 64 24C81.673 24 96 39.222 96 58V104H80V60C80 49.507 72.837 41 64 41C55.163 41 48 49.507 48 60V104H32Z" fill="url(#kilnArch)"/>
+  <polygon points="64,48 80,68 64,98 48,68" fill="url(#rubyGlow)"/>
+  <polygon points="64,48 80,68 64,74" fill="#ffffff" fill-opacity="0.22"/>
+</svg>

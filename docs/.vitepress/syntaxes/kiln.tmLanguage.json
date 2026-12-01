@@ -1,0 +1,156 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "kiln",
+  "scopeName": "source.kiln",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#top_level_decl" },
+    { "include": "#subcommand_decl" },
+    { "include": "#event_hook" },
+    { "include": "#var_decl" },
+    { "include": "#when_block" },
+    { "include": "#section_header" },
+    { "include": "#priority_entry" },
+    { "include": "#strings" },
+    { "include": "#keywords" },
+    { "include": "#resource_ref" },
+    { "include": "#like_model" },
+    { "include": "#literals" },
+    { "include": "#calls" },
+    { "include": "#properties" }
+  ],
+  "repository": {
+    "comments": {
+      "match": "#.*$",
+      "name": "comment.line.number-sign.kiln"
+    },
+    "top_level_decl": {
+      "match": "^\\s*(?:(config|events)\\s*(:)|(item|block|fluid|entity|projectile|effect|sound|enchantment|advancement|loot_inject|structure_piece|processor_list|template_pool|structure|biome|dimension|events|gui|overlay|tier|armor|tab|tag|material_set|variant_group|texture|data_map|packet|player_data|keybind|recipe_type|potion|trade|command|gamerule|lang|feature|biome_modifier)\\s+(?:([a-zA-Z0-9_:/]+)|\"([^\"]+)\")\\s*(:))",
+      "captures": {
+        "1": { "name": "storage.type.kiln" },
+        "2": { "name": "punctuation.separator.colon.kiln" },
+        "3": { "name": "storage.type.kiln" },
+        "4": { "name": "entity.name.type.kiln" },
+        "5": { "name": "string.quoted.double.kiln" },
+        "6": { "name": "punctuation.separator.colon.kiln" }
+      }
+    },
+    "subcommand_decl": {
+      "match": "^\\s*(subcommand)\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
+      "captures": {
+        "1": { "name": "keyword.control.flow.kiln" },
+        "2": { "name": "entity.name.function.kiln" }
+      }
+    },
+    "event_hook": {
+      "match": "^\\s*(on)\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
+      "captures": {
+        "1": { "name": "keyword.control.event.kiln" },
+        "2": { "name": "entity.name.function.kiln" }
+      }
+    },
+    "var_decl": {
+      "match": "^\\s*(var|let)\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
+      "captures": {
+        "1": { "name": "storage.modifier.kiln" },
+        "2": { "name": "variable.other.member.kiln" }
+      }
+    },
+    "when_block": {
+      "match": "^\\s*(when|if|elif|else|for|in|where|on_config_reload)\\b",
+      "name": "keyword.control.conditional.kiln"
+    },
+    "section_header": {
+      "match": "^\\s*(food|effects|tooltip|recipe|pattern|key|defense|ore_gen|textures|values|attributes|goals|targets|sounds|spawn_egg|spawn|drops|renderer|boss_bar|container|slots|machine_recipes|palette|jigsaw|layers|rules|elements|overlays|spawn_overrides|carvers|features|spawners|spawns|tags|biomes|skybox|variants|variant|entry|fields|common|server|client|state|placement|brewing|entries|recipes)(?:\\s+([a-zA-Z0-9_]+))?\\s*(:)",
+      "captures": {
+        "1": { "name": "entity.name.section.kiln" },
+        "2": { "name": "entity.name.type.kiln" },
+        "3": { "name": "punctuation.separator.colon.kiln" }
+      }
+    },
+    "priority_entry": {
+      "match": "^\\s*([0-9]+)\\s*(:)",
+      "captures": {
+        "1": { "name": "constant.numeric.integer.priority.kiln" },
+        "2": { "name": "punctuation.separator.colon.kiln" }
+      }
+    },
+    "strings": {
+      "begin": "\"",
+      "end": "\"",
+      "name": "string.quoted.double.kiln",
+      "patterns": [
+        {
+          "match": "\\\\.",
+          "name": "constant.character.escape.kiln"
+        }
+      ]
+    },
+    "keywords": {
+      "match": "\\b(and|or|not|version|loader)\\b",
+      "name": "keyword.operator.logical.kiln"
+    },
+    "resource_ref": {
+      "match": "\\b(item|block|entity|tag|feature|potion|fluid|biome)\\s+([a-z0-9_./]+(?::[a-z0-9_./]+)?)",
+      "captures": {
+        "1": { "name": "keyword.other.resource-kind.kiln" },
+        "2": { "name": "entity.name.tag.resource.kiln" }
+      }
+    },
+    "like_model": {
+      "match": "\\b(like)\\s+([a-z0-9_]+(?::[a-z0-9_]+)?)",
+      "captures": {
+        "1": { "name": "keyword.other.like.kiln" },
+        "2": { "name": "support.class.vanilla-model.kiln" }
+      }
+    },
+    "literals": {
+      "patterns": [
+        {
+          "match": "\\b(true|false)\\b",
+          "name": "constant.language.boolean.kiln"
+        },
+        {
+          "match": "\\b0[xX][0-9a-fA-F_]+\\b",
+          "name": "constant.numeric.hex.kiln"
+        },
+        {
+          "match": "\\b[0-9]+\\.[0-9]+\\.[0-9]+\\b",
+          "name": "constant.numeric.version.kiln"
+        },
+        {
+          "match": "\\b[0-9]+(?:\\.[0-9]+)?\\s*(?:ticks?|seconds?|minutes?|s|m)\\b",
+          "name": "constant.numeric.duration.kiln"
+        },
+        {
+          "match": "\\b[0-9]+(?:\\.[0-9]+)?%",
+          "name": "constant.numeric.percentage.kiln"
+        },
+        {
+          "match": "-?[0-9]+\\.\\.-?[0-9]+",
+          "name": "constant.numeric.range.kiln"
+        },
+        {
+          "match": "\\b[0-9]+(?:\\.[0-9]+)?\\s+x\\s+[0-9]+(?:\\.[0-9]+)?\\b",
+          "name": "constant.numeric.size.kiln"
+        },
+        {
+          "match": "\\b[0-9]+(?:\\.[0-9]+)?\\b",
+          "name": "constant.numeric.kiln"
+        }
+      ]
+    },
+    "calls": {
+      "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)\\s*(?=\\()",
+      "captures": {
+        "1": { "name": "entity.name.function.call.kiln" }
+      }
+    },
+    "properties": {
+      "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)\\s*(?==(?!=))",
+      "captures": {
+        "1": { "name": "variable.other.property.kiln" }
+      }
+    }
+  }
+}
