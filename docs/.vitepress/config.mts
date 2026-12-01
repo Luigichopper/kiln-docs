@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitepress';
+import { buildAllSidebars, buildVersionNav } from './versions';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const kilnGrammar = JSON.parse(
@@ -57,49 +58,11 @@ export default defineConfig({
       { text: 'Guides', link: '/guides/items-and-gear', activeMatch: '/guides/' },
       { text: 'Output Explorer', link: '/explorer', activeMatch: '/explorer' },
       { text: 'Reference', link: '/reference/declarations', activeMatch: '/reference/' },
+      buildVersionNav(),
       { text: 'Showcase', link: 'https://github.com/Luigichopper/kiln/tree/main/examples/rubymod' },
     ],
 
-    sidebar: [
-      {
-        text: 'Getting Started',
-        collapsed: false,
-        items: [
-          { text: 'Installation & Editor Setup', link: '/getting-started/installation' },
-          { text: 'Your First Mod', link: '/getting-started/first-mod' },
-          { text: 'Architecture & Concepts', link: '/getting-started/concepts' },
-          { text: 'Output Explorer', link: '/explorer' },
-        ],
-      },
-      {
-        text: 'Guides',
-        collapsed: false,
-        items: [
-          { text: 'Items, Tools, Armor & Potions', link: '/guides/items-and-gear' },
-          { text: 'Blocks, States & Machines', link: '/guides/blocks-and-machines' },
-          { text: 'Fluids & Gases', link: '/guides/fluids-and-gases' },
-          { text: 'Entities, Models & Trades', link: '/guides/entities-and-mobs' },
-          { text: 'Worldgen, Biomes & Dimensions', link: '/guides/worldgen' },
-          { text: 'Behavior Hooks & Global Events', link: '/guides/hooks-and-events' },
-          { text: 'Networking, Player Data & UI', link: '/guides/networking-and-gui' },
-          { text: 'Textures, Variants & Data Maps', link: '/guides/textures-and-variants' },
-          { text: 'Config, Commands & Translations', link: '/guides/config-commands-and-lang' },
-        ],
-      },
-      {
-        text: 'Reference',
-        collapsed: false,
-        items: [
-          { text: 'Declarations Index', link: '/reference/declarations' },
-          { text: 'Support Matrix', link: '/reference/support-matrix' },
-          { text: '8-Target Matrix', link: '/reference/target-matrix' },
-          { text: 'CLI Commands', link: '/reference/cli' },
-          { text: 'Limitations & FAQ', link: '/reference/faq' },
-          { text: 'Roadmap', link: '/reference/roadmap' },
-          { text: 'Changelog', link: '/reference/changelog' },
-        ],
-      },
-    ],
+    sidebar: buildAllSidebars(),
 
     search: {
       provider: 'local',

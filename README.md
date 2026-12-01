@@ -38,3 +38,16 @@ To publish on `https://docs.kilnmc.net`:
    - Change the favicon href to `'/logo.svg'` and `og:image` / `twitter:image` URLs to `'https://docs.kilnmc.net/og-image.png'`.
 4. Commit and push to `main`, then verify **Settings → Pages → Custom domain** shows `docs.kilnmc.net` and enable **Enforce HTTPS**.
 
+## Versioning Docs (For Future Language Releases)
+
+Current docs live at the site root (`/`). Before making breaking syntax or reference changes for a future release (e.g. `v0.2`):
+
+1. Freeze the outgoing docs into a snapshot directory:
+   ```bash
+   npm run docs:version -- v0.1
+   ```
+   This copies `getting-started/`, `guides/`, `reference/`, and `explorer.md` into `docs/v0.1/` and rewrites internal links automatically.
+2. Add the frozen version to `ARCHIVED_VERSIONS` in `docs/.vitepress/versions.ts` and bump `CURRENT_VERSION` to the new release.
+3. Run `npm run docs:build` to verify sidebars, version selector links, and zero dead links.
+
+
