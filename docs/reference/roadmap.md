@@ -8,6 +8,7 @@ Where Kiln stands today and what is planned next.
 - **Zero-dependency Mojmap Java + Gradle output** verified via `kiln test` headless servers.
 - **35+ declarative blocks:** Items, consumables/drinks, shears, armor, potions, machines, custom `recipe_type` + auto JEI/EMI, fluids & gases, Blockbench `.bbmodel` rigs & keyframe animations, animal/tamable mobs, villager trades, structures, biomes, dimensions & skyboxes, networking, player data, keybinds, GUIs, HUD overlays, procedural textures, variants, data maps, typed configs + auto config screens, commands, gamerules, and multi-language `lang`.
 - **Tooling:** `kiln` CLI (`init`, `check`, `build`, `fmt`, `doctor`, `package`, `test`, `watch`) + `kiln-lsp` + VS Code extension.
+- **Custom Domain (`docs.kilnmc.org`):** Moved from GitHub Pages project subpath `/kiln-docs/` to `https://docs.kilnmc.org`.
 
 ---
 
@@ -16,7 +17,6 @@ Where Kiln stands today and what is planned next.
 - **Automated Prebuilt GitHub Releases:** Tagging `v*` triggers `.github/workflows/release.yml` to attach prebuilt `kiln` + `kiln-lsp` binaries for Windows (`x86_64`), Linux (`x86_64`), and macOS (`arm64` / `x86_64`), plus the `.vsix` extension bundle.
 - **VS Code Marketplace & Open VSX Publishing:** Publish the `.kiln` extension so users can install syntax highlighting and `kiln-lsp` from the Extensions view in one click.
 - **Live WASM Browser Playground:** Compile `kiln-syntax`, `kiln-ir`, and `kiln-emit` (all pure Rust with no C system dependencies) to `wasm32-unknown-unknown` and embed an interactive editor inside VitePress for live `.kiln` diagnostics and instant Java preview (replacing the static [Output Explorer](/explorer) snapshots).
-- **Custom Domain (`docs.kilnmc.net`):** Move from GitHub Pages project subpath `/kiln-docs/` to `https://docs.kilnmc.net`.
 
 ---
 
