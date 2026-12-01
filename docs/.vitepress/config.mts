@@ -9,7 +9,7 @@ const kilnGrammar = JSON.parse(
 );
 
 export default defineConfig({
-  base: '/kiln-docs/',
+  base: '/',
   title: 'Kiln',
   description:
     'Write Minecraft mods once in clean, indentation-based .kiln files and compile to standalone Fabric & NeoForge projects across 1.21.1–1.21.5.',
@@ -18,8 +18,9 @@ export default defineConfig({
   lastUpdated: true,
 
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/kiln-docs/logo.svg' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
     ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:url', content: 'https://docs.kilnmc.org/' }],
     ['meta', { property: 'og:title', content: 'Kiln — Write Minecraft Mods Once.' }],
     [
       'meta',
@@ -29,10 +30,9 @@ export default defineConfig({
           'Clean, indentation-based .kiln declarations compiled to standalone Fabric & NeoForge projects across 1.21.1–1.21.5.',
       },
     ],
-    // Swap to 'https://docs.kilnmc.net/og-image.png' (and base: '/') when configuring docs.kilnmc.net
-    ['meta', { property: 'og:image', content: 'https://luigichopper.github.io/kiln-docs/og-image.png' }],
+    ['meta', { property: 'og:image', content: 'https://docs.kilnmc.org/og-image.png' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:image', content: 'https://luigichopper.github.io/kiln-docs/og-image.png' }],
+    ['meta', { name: 'twitter:image', content: 'https://docs.kilnmc.org/og-image.png' }],
   ],
 
   markdown: {
