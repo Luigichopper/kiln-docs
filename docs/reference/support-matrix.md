@@ -29,7 +29,7 @@ Every declaration, hook, and ecosystem integration in Kiln is listed below along
 
 ## Built-In Plugins (`[plugins]` in `kiln.toml`)
 
-Optional third-party integrations are decoupled into built-in `KilnPlugin` emitters configured under `[plugins]` in `kiln.toml` (`kiln plugins` inspects status per target):
+Optional third-party integrations are decoupled into built-in `KilnPlugin` emitters configured under `[plugins]` in `kiln.toml` (`kiln plugins` inspects status per target — see [Plugins & Writing a Plugin](/guides/plugins)):
 
 | Integration | 1.21.1 Fabric | 1.21.1 NeoForge | 1.21.3 F / NF | 1.21.4 Fabric | 1.21.4 NeoForge | 1.21.5 Fabric | 1.21.5 NeoForge |
 | --- | --- | --- | --- | --- | --- | --- | --- |

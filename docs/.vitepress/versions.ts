@@ -53,6 +53,7 @@ export function buildSidebar(prefix = ''): DefaultTheme.SidebarItem[] {
         { text: 'Networking, Player Data & UI', link: `${p}/guides/networking-and-gui` },
         { text: 'Textures, Variants & Data Maps', link: `${p}/guides/textures-and-variants` },
         { text: 'Config, Commands & Translations', link: `${p}/guides/config-commands-and-lang` },
+        { text: 'Plugins & Writing a Plugin', link: `${p}/guides/plugins` },
       ],
     },
     {

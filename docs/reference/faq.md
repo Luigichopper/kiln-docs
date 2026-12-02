@@ -14,7 +14,9 @@ You have two clean paths:
 
 1. **Fork/extend the generated Gradle project (`build/targets/<target>/`):**
    Kiln outputs plain, readable, zero-dependency Java + Gradle projects. If your mod grows to need custom Mixins, bespoke shader renderers, or third-party mod APIs, you can take the emitted Java project and maintain or extend it directly with full IDE support.
-2. **Request or contribute a declarative primitive:**
+2. **Add a compile-time `KilnPlugin` integration:**
+   Optional mod compatibility modules (`jei`, `emi`, `modmenu`) live behind the `KilnPlugin` trait in `crates/kiln-emit/src/plugins/`. See [Plugins & Writing a Plugin](/guides/plugins) to contribute a new integration without bloating player JAR dependencies.
+3. **Request or contribute a declarative primitive:**
    If a Minecraft feature is generally useful across Fabric & NeoForge (for example, new block kinds, AI goals, recipe types, or hook actions), open an issue on [GitHub Issues](https://github.com/Luigichopper/kiln/issues) describing the `.kiln` declaration and target behavior across `1.21.x`.
 
 ## What does Kiln *not* support out of the box yet?

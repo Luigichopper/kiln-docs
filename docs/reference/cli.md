@@ -52,6 +52,9 @@ All subcommands belong to the `kiln` binary (`crates/kiln-cli`).
 - `--compile-only` — run Gradle build checks without booting headless servers.
 - `--timeout <seconds>` — per-target timeout for headless server tests (default `180`).
 
+### `kiln plugins [dir]`
+- Prints every built-in Stage 1 plugin (`jei`, `emi`, `modmenu`), its enabled status in `kiln.toml`, and resolved target versions. See [Plugins & Writing a Plugin](/guides/plugins).
+
 ### `kiln watch [dir]`
 - `--target <slug>` / `--all` — select target(s).
 - `--compile` — run Gradle after each re-emit.
