@@ -2,7 +2,7 @@
 
 Notable milestones leading up to Kiln `v0.1.0`.
 
-## `v0.1.0` — Initial Public Release Baseline
+## `v0.1.0` — Initial Public Beta Release Baseline
 
 ### Compiler & Target Matrix
 - **8-Target Matrix:** Added full Mojmap codegen and Gradle project emission for **Fabric** and **NeoForge** across **Minecraft `1.21.1`, `1.21.3`, `1.21.4`, and `1.21.5`**.
